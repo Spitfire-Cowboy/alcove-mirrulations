@@ -1,0 +1,39 @@
+[project]
+name = "alcove-mirrulations"
+version = "0.1.0"
+description = "Public Mirrulations text corpus loader for Alcove retrieval indexes."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "John Malone", email = "john.malone@gmail.com"},
+]
+keywords = ["alcove", "mirrulations", "regulations", "retrieval", "search"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = [
+    "alcove-search>=0.3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+alcove-mirrulations = "alcove_mirrulations.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Spitfire-Cowboy/alcove"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alcove_mirrulations"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
