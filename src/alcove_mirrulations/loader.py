@@ -82,8 +82,24 @@ def write_jsonl(records: Iterable[dict], output_path: str | Path) -> Path:
 
 
 def _load_indexing_dependencies():
-    from alcove.index.backend import get_backend
-    from alcove.index.embedder import get_embedder
+    try:
+        from alcove.index.backend import get_backend
+        from alcove.index.embedder import get_embedder
+    except ModuleNotFoundError as exc:
+        if exc.name and not exc.name.startswith("alcove"):
+            raise
+
+        def get_embedder():
+            raise ModuleNotFoundError(
+                "alcove-search is required for indexing Mirrulations records. "
+                "Install alcove-mirrulations with the 'index' extra or install alcove-search."
+            ) from exc
+
+        def get_backend(_embedder):
+            raise ModuleNotFoundError(
+                "alcove-search is required for indexing Mirrulations records. "
+                "Install alcove-mirrulations with the 'index' extra or install alcove-search."
+            ) from exc
 
     return get_embedder, get_backend
 
